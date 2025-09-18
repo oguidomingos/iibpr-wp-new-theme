@@ -1,0 +1,283 @@
+/**
+ * Custom styles to immediately follow Tailwind’s `base` layer
+ */
+
+/**
+ * This uses the background and foreground colors declared in the `theme.json`
+ * file and is applied both to the front end and in the block editor.
+ */
+body {
+	@apply bg-background text-foreground font-sans;
+}
+
+/**
+ * CSS Variables for the Divine Olympic Color Palette
+ */
+:root {
+	--gold: #B8860B;
+	--gold-accent: #FFD700;
+	--navy: #0D1B2A;
+	--neutral-light: #F2F1ED;
+}
+
+/**
+ * Text Shadow Utilities
+ */
+.text-shadow-divine {
+	text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+.text-shadow-lg {
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/**
+ * Animation Delay Utilities
+ */
+.animation-delay-1s {
+	animation-delay: 1s;
+}
+
+.animation-delay-2s {
+	animation-delay: 2s;
+}
+
+.animation-delay-3s {
+	animation-delay: 3s;
+}
+
+/**
+ * Custom Animations for Divine Elements
+ */
+@keyframes fade-in {
+	0% {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes scale-in {
+	0% {
+		transform: scale(0.9) translateY(20px);
+		opacity: 0;
+	}
+	100% {
+		transform: scale(1) translateY(0);
+		opacity: 1;
+	}
+}
+
+@keyframes spin-slow {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes glow-pulse {
+	0%, 100% {
+		box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+	}
+	50% {
+		box-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
+	}
+}
+
+@keyframes divine-float {
+	0%, 100% {
+		transform: translateY(0px) rotate(0deg);
+	}
+	50% {
+		transform: translateY(-10px) rotate(5deg);
+	}
+}
+
+/**
+ * Apply animations to elements
+ */
+.animate-fade-in {
+	animation: fade-in 0.8s ease-out;
+}
+
+.animate-scale-in {
+	animation: scale-in 0.6s ease-out;
+}
+
+.animate-spin-slow {
+	animation: spin-slow 8s linear infinite;
+}
+
+.animate-glow-pulse {
+	animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.animate-divine-float {
+	animation: divine-float 4s ease-in-out infinite;
+}
+
+/**
+ * Custom Box Shadow Utilities
+ */
+.shadow-divine {
+	box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+}
+
+.shadow-divine-lg {
+	box-shadow: 0 0 80px rgba(255, 215, 0, 0.4);
+}
+
+.shadow-divine-xl {
+	box-shadow: 0 0 120px rgba(255, 215, 0, 0.5);
+}
+
+/**
+ * Smooth scrolling and general optimizations
+ */
+html {
+	scroll-behavior: smooth;
+}
+
+/**
+ * Custom classes for better visual hierarchy
+ */
+.border-3 {
+	border-width: 3px;
+}
+
+/**
+ * Fix section overlapping issues
+ */
+section {
+	position: relative;
+	z-index: 1;
+	clear: both;
+}
+
+section:not(:first-child) {
+	margin-top: 0;
+}
+
+/* Ensure sections have proper spacing */
+.section-spacing {
+	padding-top: 5rem;
+	padding-bottom: 5rem;
+}
+
+/* Hero section specific adjustments */
+section.hero-section {
+	position: relative;
+	z-index: 10;
+}
+
+/* Authority section adjustments */
+section.authority-section {
+	position: relative;
+	z-index: 9;
+	margin-top: -1px; /* Prevent gap */
+}
+
+/* Benefits section adjustments */
+section.benefits-section {
+	position: relative;
+	z-index: 8;
+	margin-top: -1px;
+}
+
+/* Process section adjustments */
+section.process-section {
+	position: relative;
+	z-index: 7;
+	margin-top: -1px;
+}
+
+/* Testimonials section adjustments */
+section.testimonials-section {
+	position: relative;
+	z-index: 6;
+	margin-top: -1px;
+}
+
+/* Contact section adjustments */
+section.contact-section {
+	position: relative;
+	z-index: 5;
+	margin-top: -1px;
+}
+
+/* Footer adjustments */
+footer {
+	position: relative;
+	z-index: 4;
+	margin-top: -1px;
+}
+
+/**
+ * Custom background gradients
+ */
+.bg-hero-gradient {
+	background: linear-gradient(135deg, #0D1B2A 0%, #1a365d 50%, #0D1B2A 100%);
+}
+
+.bg-divine-gradient {
+	background: linear-gradient(135deg, #ffffff 0%, #F2F1ED 50%, #ffffff 100%);
+}
+
+/**
+ * Font families for the divine theme
+ */
+.font-cinzel {
+	font-family: 'Cinzel', serif;
+}
+
+.font-playfair {
+	font-family: 'Playfair Display', serif;
+}
+
+.font-lato {
+	font-family: 'Lato', sans-serif;
+}
+
+/**
+ * Color utilities for theme consistency
+ */
+.text-gold {
+	color: var(--gold);
+}
+
+.text-gold-accent {
+	color: var(--gold-accent);
+}
+
+.text-navy {
+	color: var(--navy);
+}
+
+.border-gold {
+	border-color: var(--gold);
+}
+
+.border-gold-accent {
+	border-color: var(--gold-accent);
+}
+
+.bg-gold {
+	background-color: var(--gold);
+}
+
+.bg-gold-accent {
+	background-color: var(--gold-accent);
+}
+
+.bg-navy {
+	background-color: var(--navy);
+}
+
+.bg-neutral-light {
+	background-color: var(--neutral-light);
+}
