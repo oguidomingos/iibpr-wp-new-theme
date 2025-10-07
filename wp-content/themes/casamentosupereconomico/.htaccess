@@ -1,0 +1,21 @@
+# Protection for Casamento Super Economico Landing Page
+# Only allow access from specific domains
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Check if the HTTP_HOST is not the allowed domain
+RewriteCond %{HTTP_HOST} !^(www\.)?casamentosupereconomico\.com\.br$ [NC]
+RewriteCond %{HTTP_HOST} !^localhost$ [NC]
+RewriteCond %{HTTP_HOST} !^127\.0\.0\.1$ [NC]
+
+# Redirect to 404 for unauthorized domains
+RewriteRule ^(.*)$ - [R=404,L]
+</IfModule>
+
+# Additional security headers
+<IfModule mod_headers.c>
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
